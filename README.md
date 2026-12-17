@@ -1,6 +1,6 @@
 # Неорганическая химия
 
-[Открыть сайт](https://alex-chemistry.ribbedlarch2.chatgpt.site/) · [Билеты](https://alex-chemistry.ribbedlarch2.chatgpt.site/study/tickets) · [Конспект](https://alex-chemistry.ribbedlarch2.chatgpt.site/study/book)
+[Открыть сайт](https://bortulev-coder.github.io/Alex_chemistry/) · [Билеты](https://bortulev-coder.github.io/Alex_chemistry/study/tickets.html) · [Конспект](https://bortulev-coder.github.io/Alex_chemistry/study/book.html) · [Сириус](https://bortulev-coder.github.io/Alex_chemistry/study/map.html)
 
 Сайт Александра Бортулева для подготовки к коллоквиуму. В подборке 24 полных билета, устный рассказ о билете № 49, 12 глав, 20 решений задач и материалы Сириуса.
 
@@ -31,6 +31,6 @@ node local.mjs
 
 ## Доступ
 
-Репозиторий закрыт. Гостевой сайт опубликован отдельно в Sites. Изменения в GitHub не обновляют его автоматически. Чтобы сохранить закрытый доступ к исходникам, не меняй видимость репозитория. Гостевая версия разрешает просмотр всем, кому известна ссылка. Открытые страницы можно сохранять и копировать.
+Репозиторий и сайт открыты. Ветка `main` содержит исходники и статическую версию, а GitHub Pages публикует корень ветки `gh-pages`. При обновлении перенеси в неё содержимое `dist/pages/`. Отдельная серверная версия в Sites обновляется независимо от GitHub. Исходные фотографии билетов и ссылки на Google Drive в публикацию не входят.
 
 Шрифт Manrope распространяется по [лицензии OFL](assets/Manrope-OFL.txt). Для просмотра видеолекций нужен доступ к соответствующим курсам Сириуса.
