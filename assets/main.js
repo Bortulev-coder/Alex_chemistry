@@ -17,7 +17,7 @@ function filters(id,rows,fn){
  const reset=()=>{bar.querySelectorAll('input,select').forEach(e=>e.value='');update()};
  bar.oninput=bar.onchange=update;bar.querySelector('button').onclick=reset;update();return {reset,update}
 }
-function number(s){return s.match(/^(?:№|билет\s*№?)?\s*(\d+)$/)?.[1]?.replace(/^16$/,'26')}
+function number(s){return s.match(/^(?:№|билет\s*№?)?\s*(\d+)$/)?.[1]}
 const bf=filters('bf',tickets,x=>{
  const q=norm(by('bq').value),n=number(q);
  return (!by('type').value||by('type').value===x.dataset.kind)&&(n?x.dataset.num===n:norm(x.textContent).includes(q))
@@ -28,7 +28,7 @@ const mf=filters('mf',topics,x=>{
 });
 function score(){
  const count=topics.filter(t=>t.querySelector('input').checked).length;
- by('done').value=count;by('score').textContent='Повторено '+count+' из 32 тем';mf.update()
+ by('done').value=count;by('score').textContent='Повторено '+count+' из '+topics.length+' тем';mf.update()
 }
 for(let t of topics){
  const x=t.querySelector('input'),key='ic-20261216-'+x.id;
@@ -45,6 +45,7 @@ window.addEventListener('scroll',reading,{passive:true});
 function anchor(){
  const el=by(location.hash.slice(1));
  if(!el)return;
+ if(el.matches('details.info'))el.open=true;
  if(el.classList.contains('topic')){
    if(el.hidden)mf.reset();
    el.querySelector('details').open=true
@@ -61,7 +62,7 @@ if(side){
  const curr=side.querySelector('[aria-current]');
  if(curr)side.scrollTop=Math.max(0,curr.offsetTop-130)
 }
-const allTickets=[1,4,7,8,11,12,14,15,18,20,24,26,27,28,29,30,31,34,38,40,44,46,47,48];
+const allTickets=[1,2,4,5,7,8,9,10,11,12,13,14,15,16,17,18,20,22,24,25,26,27,28,29,30,31,32,33,34,36,37,38,40,41,42,44,45,46,47,48,49,50];
 document.addEventListener('click',e=>{
  const a=e.target.closest('a');
  if(!e.target.closest('#toggle'))menu(false);

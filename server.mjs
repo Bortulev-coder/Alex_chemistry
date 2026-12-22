@@ -22,7 +22,7 @@ for(const m of pages.reg.matchAll(/<h3 id="(class\d+)">(.*?)<\/h3>([\s\S]*?)<\/t
  add(m[1],"ВсОШ",text(m[2]),m[3],"/study/reg#"+m[1]);
 function search(raw){
  const q=norm(raw.slice(0,110)),words=q.split(' ');
- const n=q.match(/^(?:№|no|билет\s*(?:№|no)?)?\s*(\d+)$/)?.[1]?.replace(/^16$/,'26');
+ const n=q.match(/^(?:№|no|билет\s*(?:№|no)?)?\s*(\d+)$/)?.[1];
  const choices=index.filter(x=>q?words.every(w=>x.body.includes(w)||x.key.includes(w))||x.id==='b'+n:['tickets','book','practice','map','reg','catalog'].includes(x.id));
  const weight=x=>x.id==='b'+n?4:x.key.startsWith(q)?3:x.key.includes(q)?2:1;
  return choices.sort((a,b)=>weight(b)-weight(a)).slice(0,35).map(({category,name,href})=>({category,name,href}));

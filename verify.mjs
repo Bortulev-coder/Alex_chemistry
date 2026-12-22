@@ -28,4 +28,8 @@ for(const q of ['HF','Нернст','№ 20','буфер','термохимия'
  console.log(q,results[0].href);
  if(q==='№ 20')assert.equal(results[0].href,'/study/b20');
 }
+for (const n of [2,5,9,10,13,16,17,22,25,26,32,33,36,37,41,42,45,49,50]) {
+ const hits=await (await get('/find?q='+n)).json();
+ assert.equal(hits[0].href,'/study/b'+n);
+}
 console.log('Verified all routes, 105 lectures and 66 exercises.');
