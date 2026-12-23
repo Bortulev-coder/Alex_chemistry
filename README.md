@@ -2,11 +2,11 @@
 
 [Открыть сайт](https://bortulev-coder.github.io/Alex_chemistry/) · [Билеты](https://bortulev-coder.github.io/Alex_chemistry/study/tickets.html) · [Конспект](https://bortulev-coder.github.io/Alex_chemistry/study/book.html) · [Сириус](https://bortulev-coder.github.io/Alex_chemistry/study/map.html)
 
-Сайт Александра Бортулева для подготовки к коллоквиуму. В подборке 42 билета, 12 глав, 29 разборов задач и материалы Сириуса.
+Сайт Александра Бортулева для подготовки к коллоквиуму. В подборке 43 билета, 3 тренировочных варианта, 12 глав, 29 разборов задач и материалы Сириуса.
 
 ## GitHub Pages
 
-Открой `index.html` в корне проекта. Главная страница, поиск и 89 внутренних страниц работают без сервера. Для обновления статической версии после правок в `pages/`, `layout.html` или `assets/main.js` выполни `node pages-build.mjs`. Скрипт обновит `index.html`, `study/` и `assets/pages.js`. В `dist/pages/` он соберёт только файлы для публикации на GitHub Pages.
+Открой `index.html` в корне проекта. Главная страница, поиск и 93 внутренние страниц работают без сервера. Для обновления статической версии после правок в `pages/`, `layout.html` или `assets/main.js` выполни `node pages-build.mjs`. Скрипт обновит `index.html`, `study/` и `assets/pages.js`. В `dist/pages/` он соберёт только файлы для публикации на GitHub Pages.
 
 ## Локальный запуск серверной версии
 

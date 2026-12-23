@@ -40,7 +40,7 @@ for(const section of pages.map.split('<div class="topic"').slice(1)){
 }
 for(const m of pages.reg.matchAll(/<h3 id="(class\d+)">(.*?)<\/h3>([\s\S]*?)<\/table>/g))
  add(m[1],"ВсОШ",text(m[2]),m[3],"study/reg.html#"+m[1]);
-assert.equal(index.length,129);
+assert.equal(index.length,133);
 const src=read('assets/main.js');
 const client='const base=new URL("../",document.currentScript.src);\n'+src
  .replace('(?:№|билет\\s*№?)','(?:№|no|билет\\s*(?:№|no)?)')
