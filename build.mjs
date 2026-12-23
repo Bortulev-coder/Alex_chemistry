@@ -5,7 +5,7 @@ const pages={},assets={},layout=read('layout.html');
 for(const f of fs.readdirSync('pages').filter(f=>f.endsWith('.html'))){
  pages[f.slice(0,-5)]=read('pages/'+f);
 }
-const types={'.ttf':'font/ttf','.png':'image/png','.txt':'text/plain; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
+const types={'.jpg':'image/jpeg','.ttf':'font/ttf','.png':'image/png','.txt':'text/plain; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
 for(const f of fs.readdirSync('assets')){
  if(f==='pages.js')continue;
  const mime=types[path.extname(f)];

@@ -20,9 +20,9 @@ for(const f of fs.readdirSync('pages').filter(x=>x.endsWith('.html'))){
   if(m[1].includes('task_'))tasks.add(m[1]);
  }
 }
-assert.equal(videos.size,105);assert.equal(tasks.size,66);
+assert.equal(videos.size,107);assert.equal(tasks.size,66);
 for(const p of ['/dist/server/index.js','/pages/s1.html','/.git/config','/index.zip','/server.mjs','/layout.html','/assets','/study/constructor'])assert.equal((await get(p)).status,404);
-for(const q of ['HF','Нернст','№ 20','буфер','термохимия']){
+for(const q of ['HF','Нернст','№ 20','буфер','термохимия','8.238','Пирсона','9.53']){
  const results=await (await get('/find?q='+encodeURIComponent(q))).json();
  assert(results.length>0&&results.every(r=>Object.keys(r).length===3));
  console.log(q,results[0].href);
@@ -32,4 +32,4 @@ for (const n of [2,5,9,10,13,16,17,21,22,25,26,32,33,36,37,41,42,45,49,50]) {
  const hits=await (await get('/find?q='+n)).json();
  assert.equal(hits[0].href,'/study/b'+n);
 }
-console.log('Verified all routes, 105 lectures and 66 exercises.');
+console.log('Verified all routes, 107 lectures and 66 exercises.');

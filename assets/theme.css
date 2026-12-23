@@ -145,3 +145,19 @@ footer{border-top:1px solid var(--line);padding:26px 0}footer a:not(.sir){color:
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{header,footer,.side,.ends,.back,.draw,.filters,button,.actions,.badge,.progress,.ribbon,.visual,.topic summary:after{display:none!important}.wrap{width:100%}.inner{padding:0}.reader,.topicbody{display:block}body,article,.eq,.topicbody{font-size:11pt!important}h1,article h1{font-size:23pt}h2{font-size:19pt}h3{font-size:15pt}h2,h3,summary{break-after:avoid}.eq,tr,.warn,figure,.sir,.parts>div{break-inside:avoid}.scrolltable{overflow:visible}.topic summary{padding:12px 0}.sir{font-size:10pt}.hero{height:auto;min-height:0}}
 @media(max-width:740px){.draw{top:40%}.spark{right:12%}.sticker{right:12%}}
+@media(min-width:961px) and (max-width:1240px){.head nav{gap:12px}.head nav a{font-size:.85rem}#find span{display:none}.head .brand{gap:8px}}
+@media(min-width:961px) and (max-width:1040px){.head .brand span{display:none}}
+.picgroup[hidden],.picrow[hidden]{display:none}
+.picgroup h2{margin:42px 0 10px}
+.picgroup .chapters{margin-top:0}
+.picrow{display:grid;grid-template-columns:5.6em 1fr auto;gap:10px;align-items:baseline;scroll-margin-top:110px}
+.picrow b{font-weight:650}.picrow i{font-style:normal;color:var(--blue)}
+.picrow:target{background:#f0f4ff;outline:3px solid #f0f4ff}
+.picarticle h1{font-size:clamp(1.9rem,4vw,3.7rem);line-height:1.13;max-width:1050px;margin:14px 0 32px;overflow-wrap:anywhere}
+.piclayout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);gap:clamp(20px,4vw,64px);align-items:start}
+.paper figure{margin:0 0 30px}.paper figcaption{display:flex;align-items:center;justify-content:space-between;font-size:.93rem;margin:0 0 15px}
+.paper .sheet{display:block;cursor:zoom-in;background:#f4f6fa;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.paper .sheet img{display:block;width:100%;height:auto;max-height:none}
+.picstudy .notice{margin:0 0 20px}.picstudy h3{margin-top:24px}.picstudy .path b{display:flex;flex-wrap:wrap;gap:7px}.picstudy .path{margin-bottom:20px}.picstudy .muted{font-size:.9rem}
+@media(max-width:820px){.piclayout{display:block}.picstudy{margin-top:26px}.picrow{grid-template-columns:4.5em 1fr auto;gap:6px;font-size:1rem}.picarticle h1{margin-bottom:22px}.paper figcaption{font-size:.86rem}}
+@media print{.picstudy,.paper figcaption,#picfilter{display:none}.piclayout{display:block}.paper figure{break-inside:avoid}.paper .sheet img{height:auto;max-height:235mm;object-fit:contain}}

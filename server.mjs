@@ -9,7 +9,7 @@ function add(id,category,name,body,href="/study/"+id){
 }
 for(const [id,p] of Object.entries(pages)){
  if(id==='home')continue;
- const category={tickets:"Билеты",book:"Теория",practice:"Задачи",map:"Сириус",reg:"ВсОШ"}[p.match(/data-group="(\w+)"/)[1]];
+ const category={tickets:"Билеты",book:"Теория",practice:"Задачи",picrete:"Picrete",map:"Сириус",reg:"ВсОШ"}[p.match(/data-group="(\w+)"/)[1]];
  const ticket=/^b\d+$/.test(id);
  const name=head(p)+(ticket?" · "+(text(p.match(/<p>(.*?)<\/p>/)?.[1]||"Устный рассказ")):"");
  add(id,category,name,ticket?p:p.match(/<article[^>]*>([\s\S]*?)<\/article>/)?.[1]||name);
@@ -23,7 +23,7 @@ for(const m of pages.reg.matchAll(/<h3 id="(class\d+)">(.*?)<\/h3>([\s\S]*?)<\/t
 function search(raw){
  const q=norm(raw.slice(0,110)),words=q.split(' ');
  const n=q.match(/^(?:№|no|билет\s*(?:№|no)?)?\s*(\d+)$/)?.[1];
- const choices=index.filter(x=>q?words.every(w=>x.body.includes(w)||x.key.includes(w))||x.id==='b'+n:['tickets','book','practice','map','reg','catalog'].includes(x.id));
+ const choices=index.filter(x=>q?words.every(w=>x.body.includes(w)||x.key.includes(w))||x.id==='b'+n:['tickets','book','practice','picrete','map','reg','catalog'].includes(x.id));
  const weight=x=>x.id==='b'+n?4:x.key.startsWith(q)?3:x.key.includes(q)?2:1;
  return choices.sort((a,b)=>weight(b)-weight(a)).slice(0,35).map(({category,name,href})=>({category,name,href}));
 }

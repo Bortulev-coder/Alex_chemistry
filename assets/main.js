@@ -18,6 +18,26 @@ function filters(id,rows,fn){
  bar.oninput=bar.onchange=update;bar.querySelector('button').onclick=reset;update();return {reset,update}
 }
 function number(s){return s.match(/^(?:№|билет\s*№?)?\s*(\d+)$/)?.[1]}
+const picRows=$$('.picrow');
+if(picRows.length){
+ const bar=by('picfilter'), search=by('picq'), group=by('picgroup');
+ const clean=s=>norm(s).replace(/№|\bno\b|\s+/g,'').replace(/,/g,'.');
+ const updatePic=()=>{
+  const q=clean(search.value);
+  let count=0;
+  for(const row of picRows){
+   const text=clean(row.textContent+' '+row.dataset.term);
+   row.hidden=!!((group.value && row.dataset.group!==group.value)||!text.includes(q));
+   if(!row.hidden)count++;
+  }
+  for(const g of $$('.picgroup'))g.hidden=!g.querySelector('.picrow:not([hidden])');
+  bar.querySelector('span').textContent=count+' из '+picRows.length;
+  $('.zero').hidden=count!==0;
+ };
+ bar.oninput=bar.onchange=updatePic;
+ bar.querySelector('button').onclick=()=>{search.value=group.value='';updatePic();search.focus()};
+ updatePic();
+}
 const bf=filters('bf',tickets,x=>{
  const q=norm(by('bq').value),n=number(q);
  return (!by('type').value||by('type').value===x.dataset.kind)&&(n?x.dataset.num===n:norm(x.textContent).includes(q))

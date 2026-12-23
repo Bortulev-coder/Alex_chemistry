@@ -29,7 +29,7 @@ for(const [id,p] of Object.entries(pages)){
  writeFileSync(file,html);
  copyFileSync(file,out+'/'+file);
  if(id==='home')continue;
- const category={tickets:"Билеты",book:"Теория",practice:"Задачи",map:"Сириус",reg:"ВсОШ"}[p.match(/data-group="(\w+)"/)[1]];
+ const category={tickets:"Билеты",book:"Теория",practice:"Задачи",picrete:"Picrete",map:"Сириус",reg:"ВсОШ"}[p.match(/data-group="(\w+)"/)[1]];
  const ticket=/^b\d+$/.test(id);
  const name=head(p)+(ticket?" · "+(text(p.match(/<p>(.*?)<\/p>/)?.[1]||"Устный рассказ")):"");
  add(id,category,name,ticket?p:p.match(/<article[^>]*>([\s\S]*?)<\/article>/)?.[1]||name);
@@ -40,7 +40,7 @@ for(const section of pages.map.split('<div class="topic"').slice(1)){
 }
 for(const m of pages.reg.matchAll(/<h3 id="(class\d+)">(.*?)<\/h3>([\s\S]*?)<\/table>/g))
  add(m[1],"ВсОШ",text(m[2]),m[3],"study/reg.html#"+m[1]);
-assert.equal(index.length,133);
+assert.equal(index.length,205);
 const src=read('assets/main.js');
 const client='const base=new URL("../",document.currentScript.src);\n'+src
  .replace('(?:№|билет\\s*№?)','(?:№|no|билет\\s*(?:№|no)?)')
@@ -50,7 +50,7 @@ const client='const base=new URL("../",document.currentScript.src);\n'+src
   "let timer;const searchIndex="+JSON.stringify(index)+";",
   "async function results(){",
   "const q=norm(input.value.slice(0,110)), n=number(q),words=q.split(' '),hit=by('hits');",
-  "const choices=searchIndex.filter(x=>q?words.every(w=>x.body.includes(w)||x.key.includes(w))||x.id==='b'+n:['tickets','book','practice','map','reg','catalog'].includes(x.id));",
+  "const choices=searchIndex.filter(x=>q?words.every(w=>x.body.includes(w)||x.key.includes(w))||x.id==='b'+n:['tickets','book','practice','picrete','map','reg','catalog'].includes(x.id));",
   "const weight=x=>x.id==='b'+n?4:x.key.startsWith(q)?3:x.key.includes(q)?2:1;",
   "choices.sort((a,b)=>weight(b)-weight(a));hit.replaceChildren();if(!choices.length)"
  ].join('\n'))
@@ -59,7 +59,7 @@ const client='const base=new URL("../",document.currentScript.src);\n'+src
 assert(!client.includes("fetch("));
 writeFileSync('assets/pages.js',client);
 for(const f of readdirSync('assets')){
- if(/^(?:manrope-[4-8]00\.ttf|Manrope-OFL\.txt|pages\.js|portrait\.png|theme\.css)$/.test(f))copyFileSync('assets/'+f,out+'/assets/'+f);
+ if(/^(?:picrete-\d{2}\.jpg|manrope-[4-8]00\.ttf|Manrope-OFL\.txt|pages\.js|portrait\.png|theme\.css)$/.test(f))copyFileSync('assets/'+f,out+'/assets/'+f);
 }
 writeFileSync('.nojekyll','');
 copyFileSync('.nojekyll',out+'/.nojekyll');
